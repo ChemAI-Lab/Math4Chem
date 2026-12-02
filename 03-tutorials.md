@@ -11,6 +11,7 @@ Tutorial materials and programming instruction are posted here.
 - [Nov 6 class](tutorials/Class_nov_6.pdf) 
 - [Sixth tutorial](tutorials/6th_tutorial.pdf) 
 - [Seventh tutorial](tutorials/7th_tutorial.pdf) 
+- [Eight tutorial](tutorials/8th_tutorial.pdf) 
 
 ## Practice exercises
 
