@@ -32,4 +32,4 @@ Coding practice problems:
 
 Quiz grades: 
 
-- [Grades](quizzes/quiz_1_2_grades.pdf) 
+- [Grades](quizzes/quiz_1_3_grades.pdf) 
