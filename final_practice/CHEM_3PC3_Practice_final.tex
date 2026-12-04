@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ----- running head / foot -------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chem 3PC3 (F2025)}
+\chead{Final Exam practice}
+\rhead{Page \thepage\ of \pageref{LastPage}}
+\rfoot{Cont.}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% first page: no page number
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \lhead{Chem 3PC3 (F2025)}%
+  \rhead{Final Exam practice}%
+  \rfoot{Cont.}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+% last page: "The End."
+\fancypagestyle{lastpage}{%
+  \fancyhf{}%
+  \lhead{Chem 3PC3 (F2025)}%
+  \chead{Final Exam practice}%
+  \rhead{Page \thepage\ of \pageref{LastPage}}%
+  \rfoot{The End.}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\T}{\top}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vb}{\mathbf{b}}
+\newcommand{\vs}{\mathbf{s}}
+\newcommand{\va}{\mathbf{a}}
+\newcommand{\vc}{\mathbf{c}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vF}{\mathbf{F}}
+\newcommand{\mA}{\mathbf{A}}
+\newcommand{\mB}{\mathbf{B}}
+\newcommand{\mI}{\mathbf{I}}
+\newcommand{\mX}{\mathbf{X}}
+\newcommand{\mY}{\mathbf{Y}}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\begin{center}
+This document has some practice questions to help you prepare for the final exam.
+\end{center}
+
+\vspace{1em}
+
+\section{Derivatives of Matrices and Vectors}
+
+For the following questions, and unless otherwise specified, we assume the following,
+
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=6pt]
+  \item A variable in bold font in lower caps, for example $\vx$, represents a
+        column-vector with $n$ elements.
+        \[
+          \vx = \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}, \qquad
+          \vb = \begin{pmatrix} b_1 \\ b_2 \\ \vdots \\ b_n \end{pmatrix}, \qquad
+          \vs = \begin{pmatrix} s_1 \\ s_2 \\ \vdots \\ s_n \end{pmatrix}.
+        \]
+  \item A variable in bold font in upper caps, for example $\mA$, represents a matrix
+        with $n$-rows and $m$-columns.
+        \[
+          \mA = \begin{pmatrix}
+            a_{11} & a_{12} & \cdots & a_{1m}\\
+            a_{21} & a_{22} & \cdots & a_{2m}\\
+            \vdots &        & a_{ij} & \vdots\\
+            a_{n1} & a_{n2} & \cdots & a_{nm}
+          \end{pmatrix}
+        \]
+\end{itemize}
+
+\begin{enumerate}[leftmargin=*,topsep=4pt,itemsep=8pt]
+
+  \item Is the following equality true? (Do the algebra to show it)
+        \[
+          \frac{\partial\, \va^{\T}\vx}{\partial \vx}
+          \;=\;
+          \frac{\partial\, \vx^{\T}\va}{\partial \vx}
+        \]
+
+  \item What is the following derivative?
+        \[
+          \frac{\partial\, \vx^{\T}\mA\,\vb}{\partial \vx},
+        \]
+        where $\mA$ is a diagonal square matrix with the following form,
+        \[
+          \mA = \begin{pmatrix}
+            a_1 & 0   & \cdots & 0\\
+            0   & a_2 & \cdots & 0\\
+            \vdots &  & a_i    & \vdots\\
+            0   & 0   & \cdots & a_n
+          \end{pmatrix}.
+        \]
+
+  \item What is the following derivative?
+        \[
+          \frac{\partial\, \vb^{\T}\mA(\vx - \vs)}{\partial \vx},
+        \]
+        where $\mA$ is a diagonal square matrix with the following form,
+        \[
+          \mA = \begin{pmatrix}
+            a_1 & 0   & \cdots & 0\\
+            0   & a_2 & \cdots & 0\\
+            \vdots &  & a_i    & \vdots\\
+            0   & 0   & \cdots & a_n
+          \end{pmatrix}.
+        \]
+
+  \item Compute the inverse of the following matrix,
+        \[
+          \mA = \begin{pmatrix}
+            1 & -1 & -2\\
+            2 & -3 & -5\\
+            -1 & 3 & 5
+          \end{pmatrix}
+        \]
+
+  \item What is the Jacobian of the following vectorial function $\vF(\vx)$,
+        \[
+          \vF(\vx) =
+          \begin{pmatrix}
+            F_1(x_1,x_2,x_3,x_4)\\
+            F_2(x_1,x_2,x_3,x_4)\\
+            F_3(x_1,x_2,x_3,x_4)\\
+            F_4(x_1,x_2,x_3,x_4)
+          \end{pmatrix}
+          =
+          \begin{pmatrix}
+            x_1^2 + x_2 x_3 - \sin(x_4)\\
+            e^{x_1} + x_3^2\\
+            x_2 x_4 + \cos(x_1)\\
+            x_1 x_2 x_3 + \ln(x_4 + 2)
+          \end{pmatrix}.
+        \]
+
+  \item Find the Hessian matrix of the following two variable function at the point
+        $(1,1)$:\\
+        The Hessian matrix is given by:
+        $(H_f)_{i,j} = \frac{\partial^2 f}{\partial x_i \partial x_j}$.
+        \begin{enumerate}[label=(\alph*),topsep=2pt,itemsep=2pt]
+          \item $f(x,y) = x^2 y + y^2 x$
+          \item $f(x,y) = e^{y}\ln x$
+        \end{enumerate}
+
+  \item What is the following derivative?
+        \[
+          \frac{\partial\, \vb^{\T}\mA\big(\vc - \vs(\vx)\big)}{\partial \vx},
+        \]
+        where $\vs(\vx)$ is,
+        \[
+          \vs(\vx) = \begin{pmatrix}
+            \sin(x_1) - x_2^2\\
+            \cos(x_2) + x_1^2
+          \end{pmatrix}.
+        \]
+        For this question, you can consider $\vx^{\T} = [x_1, x_2]$, $\mA$ is a
+        $(2\times 2)$ diagonal square matrix, and $\vc$ and $\vb$ are vectors independent
+        of $\vx$.
+
+\end{enumerate}
+
+\section{Matrix inverse}
+
+\begin{enumerate}[leftmargin=*,topsep=4pt,itemsep=8pt]
+
+  \item Prove that the matrix $\mA$ has an inverse $\mB$,
+        \[
+          \mA = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
+          \qquad
+          \mB = \begin{pmatrix} -2 & 1 \\[2pt] \tfrac{3}{2} & -\tfrac{1}{2} \end{pmatrix}
+        \]
+
+  \item What is the derivative of $\frac{\partial\, \mA^{-1}}{\partial \epsilon}$ if
+        $\mA = \mB + \epsilon\,\mI$, where $\mB$ is a symmetric matrix, $\epsilon$ is a
+        scalar constant and $\mI$ is the identity matrix? You can use the following matrix
+        identity,
+        $\frac{\partial\, \mA^{-1}}{\partial \epsilon}
+         = -\,\mA^{-1}\frac{\partial \mA}{\partial \epsilon}\mA^{-1}$.
+
+\end{enumerate}
+
+\section{Newton-Raphson}
+
+\begin{enumerate}[leftmargin=*,topsep=4pt,itemsep=8pt]
+
+  \item Write down the Newton-Raphson equations for the simultaneous solution of the
+        following two nonlinear equations,
+        \[
+          f_1(x,y) = -3 + x + y + xy + x^3 - y^3 = 0
+        \]
+        and
+        \[
+          f_2(x,y) = -5 - x + y + x^2 + y^2 + x^3 - xy^2 = 0,
+        \]
+        given the initial guess, $(x^{(0)}, y^{(0)}) = (1,1)$.
+
+  \item Write down the Newton-Raphson equations for the simultaneous solution of the
+        following two nonlinear equations,
+        \[
+          f_1(x,y) = \ln(x+y) + \ln(x) - \ln(c-x) - \ln K_a
+        \]
+        and
+        \[
+          f_2(x,y) = \ln(x+y) + \ln(y) - \ln K_w
+        \]
+        given the initial guess, $(x^{(0)}, y^{(0)}) = (1/2, 1/2)$.
+
+\end{enumerate}
+
+\section{System of nonlinear equations}
+
+\begin{enumerate}[leftmargin=*,topsep=4pt,itemsep=8pt]
+
+  \item Consider a 0.1 M ammonia solution in water, where two equilibria are present:
+
+        (A) $\mathrm{H_2O} \rightleftharpoons \mathrm{H^+} + \mathrm{OH^-}$
+
+        (B) $\mathrm{NH_3} + \mathrm{H_2O} \rightleftharpoons \mathrm{NH_4^+} + \mathrm{OH^-}$
+
+        Equilibrium constants:
+        \[
+          [\mathrm{H^+}][\mathrm{OH^-}] = K_w = 1.0\times 10^{-14}
+        \]
+        \[
+          \frac{[\mathrm{NH_4^+}][\mathrm{OH^-}]}{[\mathrm{NH_3}]} = K_b = 1.77\times 10^{-5}
+        \]
+
+        Let:
+        \[
+          x = [\mathrm{OH^-}], \qquad y = [\mathrm{NH_4^+}]
+        \]
+        and initial ammonia concentration $C = 0.1$ M.
+
+        From mass balance:
+        \[
+          [\mathrm{NH_3}] = C - y
+        \]
+
+        From charge balance:
+        \[
+          [\mathrm{NH_4^+}] + [\mathrm{H^+}] = [\mathrm{OH^-}]
+          \quad \Rightarrow \quad
+          y + \frac{K_w}{x} = x
+        \]
+
+        The system of nonlinear equations is:
+        \[
+          f_1(x,y) = x - y - \frac{K_w}{x} = 0
+        \]
+        \[
+          f_2(x,y) = \frac{yx}{C-y} - K_b = 0
+        \]
+
+        \begin{enumerate}[label=(\alph*),topsep=2pt,itemsep=2pt]
+          \item What is the Jacobian matrix for your nonlinear system of equations? The
+                Jacobian is given by,
+                \[
+                  (J_f)_{i,j} = \frac{\partial f_i}{\partial x_j}.
+                \]
+        \end{enumerate}
+
+\end{enumerate}
+
+\section{Linear Regression}
+
+In class we studied the least square problem (LSP) where the goal was to solve the
+following problem
+\[
+  \vw^{*} = \arg\min_{\vw} \underbrace{\sum_{i}^{N}\big(y_i - (w_0 + w_1 x_i)\big)^2}_{L(\vw)}
+  = \arg\min_{\vw} \underbrace{(\mY - \mX\vw)^{\T}(\mY - \mX\vw)}_{L(\vw)},
+\]
+where $\mY$ and $\mX$ are the matrices with the training data, if you are not familiar
+with this, please revise the notes. In class, we show that this problem has an exact
+solution when the Jacobian of $L$ with respect to $\vw$ is equal to zero, leading to,
+\[
+  \vw^{*} = \left(\mX^{\T}\mX\right)^{-1}\mX^{\T}\mY .
+\]
+
+Before you continue, please revise the notes on the least square problem and the use of
+matrix notation for $L(\vw)$ and the gradient $\frac{\partial L(\vw)}{\partial \vw}$.
+
+The main objective of this exercise is to redo the same methodology but for the
+\textbf{weighted least square problem} (WLSP), where the error for each point is weighted
+by a positive scalar value $\lambda_i$. Similarly to the LSP, we can define an error
+function $L(\vw)$ for the WLSP,
+\[
+  \vw^{*} = \arg\min_{\vw} \sum_{i}^{N}\lambda_i\big(y_i - (w_0 + w_1 x_i)\big)^2
+\]
+
+Things to do,
+
+\begin{enumerate}[leftmargin=*,topsep=4pt,itemsep=5pt]
+  \item Rewrite $L(\vw)$ for the WLSP in matrix form.
+  \item Derive the expression for $\frac{\partial L(\vw)}{\partial \vw}$.
+  \item Set $\frac{\partial L(\vw)}{\partial \vw} = 0$ and solve for $\vw$.
+  \item Can we use $\frac{\partial L(\vw)}{\partial \vw}$ for gradient descent?
+\end{enumerate}
+
+$\bullet$ I encourage you to consult Chapter 2 of \url{http://matrixcookbook.com},
+specially subsection 2.4.
+
+After completing the previous steps and finding the equation for $\vw^{*}$, you can use
+the following data to test it.
+\[
+  \mX = \begin{pmatrix}
+    1 & 1\\ 1 & 2\\ 1 & 3\\ 1 & 4
+  \end{pmatrix},\qquad
+  \mY = \begin{pmatrix}
+    2.1\\ 3.9\\ 5.8\\ 8.2
+  \end{pmatrix},\qquad
+  [\lambda_1,\lambda_2,\lambda_3,\lambda_4] = [1.0,\, 2.0,\, 5.0,\, 10.0]
+\]
+
+$\mX$ already includes the bias term. For this data, the weighted least squares estimates
+for $\vw^{*}$ are:
+\[
+  w_0 \approx -0.35, \qquad w_1 \approx 2.12 .
+\]
+
+\thispagestyle{lastpage}
+\end{document}

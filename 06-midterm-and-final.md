@@ -19,3 +19,5 @@ More practice exercises for the final can be found [here](midterm_practice/more_
 ```{important}
 **Final — Dec 18 4PM Room: ABB 165** 
 ```
+
+Practice exercises for the final can be found [here](final_practice/CHEM_3PC3_Practice_final.pdf) 
