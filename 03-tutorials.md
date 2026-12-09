@@ -12,6 +12,7 @@ Tutorial materials and programming instruction are posted here.
 - [Sixth tutorial](tutorials/6th_tutorial.pdf) 
 - [Seventh tutorial](tutorials/7th_tutorial.pdf) 
 - [Eight tutorial](tutorials/8th_tutorial.pdf) 
+- [Ninth tutorial](tutorials/9th_tutorial.pdf)
 
 ## Practice exercises
 
