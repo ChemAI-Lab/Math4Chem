@@ -12,17 +12,12 @@ Practice exercises for the midterm can be found [here](midterm_practice/midterm_
 
 Midterm solution can be found [here](midterm_practice/midterm_solution.pdf)
 
-More practice exercises for the final can be found [here](midterm_practice/more_practice.pdf) 
-
 ## Final
 
 ```{important}
 **Final — Dec 18 4PM Room: ABB 165** 
 ```
-
-Practice exercises for the final can be found [here](final_practice/CHEM_3PC3_Practice_final.pdf)
-
-More practive exercises for the final can be foung [here](final_practice/final_extra.pdf)
+Lists of exercises, [1](midterm_practice/more_practice.pdf),[2](final_practice/CHEM_3PC3_Practice_final.pdf),[3](final_practice/final_extra.pdf)
 
 ```{important}
 # Updated Assessment and Grading Schemes
