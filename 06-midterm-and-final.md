@@ -22,6 +22,8 @@ More practice exercises for the final can be found [here](midterm_practice/more_
 
 Practice exercises for the final can be found [here](final_practice/CHEM_3PC3_Practice_final.pdf)
 
+More practive exercises for the final can be foung [here](final_practice/final_extra.pdf)
+
 ```{important}
 # Updated Assessment and Grading Schemes
 
